@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel demonstrativo · Horizonte Imóveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f4; --surface:#ffffff; --ink:#1c1b19; --muted:#8a857c; --line:#e7e2d8;
+    --gold:#b08d57; --dark:#16150f;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);font-weight:300;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+  .container{max-width:1080px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;font-family:var(--sans);
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:13px 26px;background:var(--gold);color:#fff;font-weight:400;transition:.25s}
+  .btn:hover{background:#9a7a48}
+  .btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .btn.outline:hover{background:var(--gold);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.danger{background:transparent;border:1px solid #c0503c;color:#c0503c}
+  .btn.danger:hover{background:#c0503c;color:#fff}
+  .btn.sm{padding:8px 16px;font-size:11px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:0;
+    font-size:15px;font-family:var(--sans);font-weight:300;background:#fff;color:var(--ink);outline:none;transition:.2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+  label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+
+  header{background:rgba(250,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+  .brand{display:flex;flex-direction:column;line-height:1.1}
+  .brand .n{font-family:var(--serif);font-size:24px;font-weight:600}
+  .brand .s{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+
+  .admin-wrap{padding:48px 0 80px}
+  .login-card{max-width:400px;margin:70px auto;background:var(--surface);border:1px solid var(--line);padding:48px 42px;text-align:center}
+  .login-card .lock{width:52px;height:52px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--gold)}
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+  .sec-head h2{font-size:38px;font-weight:400;margin:8px 0 0}
+  .admin-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+  .admin-table th,.admin-table td{padding:16px 18px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .admin-table tr:last-child td{border-bottom:none}
+  .admin-table th{background:var(--bg);color:var(--muted);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+  .admin-table .tt{font-family:var(--serif);font-size:19px;font-weight:500}
+  .admin-table .sub{color:var(--muted);font-size:12px;letter-spacing:.04em}
+  .admin-table .pr{font-family:var(--serif);font-size:20px;color:var(--gold);font-weight:600}
+  .thumb-mini{width:64px;height:48px;background:#eceae3 center/cover no-repeat;flex-shrink:0}
+  .badge{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;color:#fff;display:inline-block;white-space:nowrap}
+  .badge.venda{background:var(--gold)}.badge.vendido{background:rgba(28,27,25,.86)}.badge.reservado{background:#ba7517}
+
+  .box{background:var(--surface);border:1px solid var(--line);padding:38px 40px;margin-top:28px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .form-grid .full{grid-column:1/-1}
+  .photos-drop{border:1px dashed var(--line);padding:32px;text-align:center;color:var(--muted);cursor:pointer;font-size:13px;letter-spacing:.04em;transition:.2s}
+  .photos-drop:hover{border-color:var(--gold);color:var(--gold)}
+  .photos-drop .ic{font-size:26px;display:block;margin-bottom:8px;color:var(--gold)}
+  .photo-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .photo-strip .pt{width:78px;height:78px;background:#eceae3 center/cover;position:relative;cursor:pointer;border:2px solid transparent}
+  .photo-strip .pt.cover{border-color:var(--gold)}
+  .photo-strip .pt .cap{position:absolute;bottom:0;left:0;right:0;background:var(--gold);color:#fff;font-size:9px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:2px}
+  .photo-strip .pt .rm{position:absolute;top:-8px;right:-8px;background:#c0503c;color:#fff;border-radius:50%;width:20px;height:20px;font-size:13px;display:grid;place-items:center;border:none;cursor:pointer}
+  .check{display:flex;align-items:center;gap:10px;font-size:14px}
+  .check input{width:auto}
+  .hint{background:#f4efe6;border-left:2px solid var(--gold);padding:14px 18px;font-size:13px;color:#6b6459;letter-spacing:.02em;margin-bottom:30px}
+  .cond{display:none}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <span class="n">Horizonte Imóveis</span>
+      <span class="s">Painel do corretor</span>
+    </div>
+    <a href="index.html" class="btn ghost sm">Ver site público →</a>
+  </div>
+</header>
+
+<div class="container admin-wrap">
+
+  <div id="admin-login">
+    <div class="login-card">
+      <div class="lock">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <span class="eyebrow">Demonstração</span>
+      <h2 style="font-size:30px;font-weight:400;margin:10px 0 6px">Painel do corretor</h2>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 26px">Protótipo local: os dados ficam somente neste navegador.</p>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:20px" onclick="login()">Acessar demonstração</button>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Gerenciamento</span>
+        <h2>Minhas residências</h2>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn" onclick="openForm()">+ Nova residência</button>
+        <button class="btn ghost sm" onclick="logout()">Sair</button>
+      </div>
+    </div>
+
+    <div class="hint">As alterações são salvas no seu navegador e aparecem imediatamente no site público. Ao escolher o tipo <b>Apartamento</b>, os campos de andar e condomínio surgem automaticamente.</div>
+
+    <table class="admin-table">
+      <thead><tr><th>Residência</th><th>Valor</th><th>Status</th><th style="text-align:right">Ações</th></tr></thead>
+      <tbody id="admin-rows"></tbody>
+    </table>
+
+    <div id="admin-form" class="box hidden">
+      <span class="eyebrow" id="form-eyebrow">Cadastro</span>
+      <h3 id="form-title" style="font-size:30px;font-weight:400;margin:8px 0 28px">Nova residência</h3>
+      <div class="form-grid">
+        <div class="full"><label>Título</label><input id="i-title" placeholder="Ex: Cobertura Duplex Panorâmica"></div>
+        <div><label>Tipo</label><select id="i-tipo" onchange="toggleCond()"><option>Apartamento</option><option>Cobertura</option><option>Casa</option><option>Sobrado</option></select></div>
+        <div><label>Bairro</label><input id="i-bairro" placeholder="Vila Aviação"></div>
+        <div><label>Valor (R$)</label><input id="i-preco" type="number" placeholder="5800000"></div>
+        <div><label>Status</label><select id="i-status"><option>À venda</option><option>Reservado</option><option>Vendido</option></select></div>
+        <div><label>Suítes</label><input id="i-quartos" type="number" placeholder="4"></div>
+        <div><label>Banheiros</label><input id="i-banheiros" type="number" placeholder="5"></div>
+        <div><label>Área (m²)</label><input id="i-area" type="number" placeholder="420"></div>
+        <div><label>Vagas</label><input id="i-vagas" type="number" placeholder="4"></div>
+        <div class="cond" id="c-andar"><label>Andar</label><input id="i-andar" type="number" placeholder="18"></div>
+        <div class="cond" id="c-condominio"><label>Condomínio (R$/mês)</label><input id="i-condominio" type="number" placeholder="4500"></div>
+        <div class="full check"><input type="checkbox" id="i-destaque"><label style="margin:0;letter-spacing:.1em">Destacar na página inicial</label></div>
+        <div class="full"><label>Descrição</label><textarea id="i-desc" rows="4" placeholder="Descreva os diferenciais da residência..."></textarea></div>
+        <div class="full">
+          <label>Fotos</label>
+          <div class="photos-drop" onclick="document.getElementById('i-files').click()">
+            <span class="ic">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </span>
+            Clique para adicionar fotos — a marcada vira capa
+          </div>
+          <input id="i-files" type="file" accept="image/*" multiple class="hidden" onchange="addPhotos(event)">
+          <div class="photo-strip" id="photo-strip"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:30px">
+        <button class="btn" onclick="saveProperty()">Salvar residência</button>
+        <button class="btn ghost" onclick="closeForm()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='corretor_imoveis';
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const seed=[
+  {id:1,title:'Cobertura Duplex Panorâmica',tipo:'Cobertura',bairro:'Vila Aviação',preco:5800000,status:'À venda',quartos:4,banheiros:5,area:420,vagas:4,destaque:true,
+   desc:'Cobertura duplex com terraço privativo, piscina com borda infinita e vista desimpedida para o parque.',
+   fotos:[U('1512917774080-9991f1c4c750'),U('1600607687939-ce8a6c25118c'),U('1600566753086-00f18fb6b3ea')]},
+  {id:2,title:'Apartamento Contemporâneo',tipo:'Apartamento',bairro:'Jardim Estoril',preco:3200000,status:'À venda',quartos:3,banheiros:4,area:210,vagas:3,destaque:false,
+   desc:'Living amplo integrado a varanda gourmet, três suítes com closet e cozinha assinada.',
+   fotos:[U('1600585154340-be6161a56a0c'),U('1600210492486-724fe5c67fb0')]},
+  {id:3,title:'Residência Assinada',tipo:'Casa',bairro:'Alphaville Bauru',preco:6900000,status:'À venda',quartos:5,banheiros:6,area:640,vagas:6,destaque:true,
+   desc:'Casa de arquitetura autoral com jardim tropical, piscina aquecida e home theater.',
+   fotos:[U('1613490493576-7fde63acd811'),U('1600607687939-ce8a6c25118c')]},
+];
+let data=load();
+let draftPhotos=[], draftCover=0, editingId=null;
+
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.length?d:seed}catch{return seed}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+const money=n=>'R$ '+Number(n||0).toLocaleString('pt-BR');
+function badgeClass(i){if(i.status==='Vendido')return'vendido';if(i.status==='Reservado')return'reservado';return'venda'}
+function cover(i){return (i.fotos&&i.fotos.length)?i.fotos[i.cover||0]:''}
+
+function login(){
+  document.getElementById('admin-login').classList.add('hidden');
+  document.getElementById('admin-panel').classList.remove('hidden');
+  renderAdmin();
+}
+function logout(){
+  document.getElementById('admin-panel').classList.add('hidden');
+  document.getElementById('admin-login').classList.remove('hidden');
+}
+function renderAdmin(){
+  document.getElementById('admin-rows').innerHTML=data.map(i=>`
+    <tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="thumb-mini" style="${cover(i)?`background-image:url('${cover(i)}')`:''}"></div>
+          <div>
+            <div class="tt">${i.title}</div>
+            <div class="sub">${i.bairro} · ${i.tipo}${i.destaque?' · ★ destaque':''}</div>
+          </div>
+        </div>
+      </td>
+      <td class="pr">${money(i.preco)}</td>
+      <td><span class="badge ${badgeClass(i)}">${i.status}</span></td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="btn ghost sm" onclick="openForm(${i.id})">Editar</button>
+        <button class="btn danger sm" onclick="delProperty(${i.id})">Excluir</button>
+      </td>
+    </tr>`).join('')||'<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:40px">Nenhuma residência cadastrada.</td></tr>';
+}
+function toggleCond(){
+  const apto=['Apartamento','Cobertura'].includes(document.getElementById('i-tipo').value);
+  document.getElementById('c-andar').style.display=apto?'block':'none';
+  document.getElementById('c-condominio').style.display=apto?'block':'none';
+}
+function openForm(id){
+  editingId=id||null; draftPhotos=[]; draftCover=0;
+  const f=document.getElementById('admin-form');
+  f.classList.remove('hidden');
+  document.getElementById('form-eyebrow').textContent=id?'Edição':'Cadastro';
+  document.getElementById('form-title').textContent=id?'Editar residência':'Nova residência';
+  const set=(k,v)=>document.getElementById(k).value=v??'';
+  if(id){
+    const i=data.find(x=>x.id===id);
+    set('i-title',i.title);set('i-tipo',i.tipo);set('i-bairro',i.bairro);set('i-preco',i.preco);
+    set('i-status',i.status);set('i-quartos',i.quartos);set('i-banheiros',i.banheiros);
+    set('i-area',i.area);set('i-vagas',i.vagas);set('i-desc',i.desc);
+    set('i-andar',i.andar);set('i-condominio',i.condominio);
+    document.getElementById('i-destaque').checked=!!i.destaque;
+    draftPhotos=[...(i.fotos||[])];draftCover=i.cover||0;
+  }else{
+    ['i-title','i-bairro','i-preco','i-quartos','i-banheiros','i-area','i-vagas','i-desc','i-andar','i-condominio'].forEach(k=>set(k,''));
+    document.getElementById('i-destaque').checked=false;
+  }
+  toggleCond();renderStrip();
+  f.scrollIntoView({behavior:'smooth'});
+}
+function closeForm(){document.getElementById('admin-form').classList.add('hidden')}
+function addPhotos(e){
+  [...e.target.files].forEach(file=>{
+    const r=new FileReader();
+    r.onload=ev=>{draftPhotos.push(ev.target.result);renderStrip()};
+    r.readAsDataURL(file);
+  });
+  e.target.value='';
+}
+function renderStrip(){
+  document.getElementById('photo-strip').innerHTML=draftPhotos.map((p,idx)=>`
+    <div class="pt ${idx===draftCover?'cover':''}" style="background-image:url(${p})" onclick="setCover(${idx})" title="Definir como capa">
+      ${idx===draftCover?'<span class="cap">capa</span>':''}
+      <button class="rm" onclick="event.stopPropagation();rmPhoto(${idx})">×</button>
+    </div>`).join('');
+}
+function setCover(i){draftCover=i;renderStrip()}
+function rmPhoto(i){draftPhotos.splice(i,1);if(draftCover>=draftPhotos.length)draftCover=0;renderStrip()}
+function saveProperty(){
+  const g=k=>document.getElementById(k).value;
+  const obj={
+    title:g('i-title')||'Sem título',tipo:g('i-tipo'),bairro:g('i-bairro'),
+    preco:Number(g('i-preco'))||0,status:g('i-status'),quartos:Number(g('i-quartos'))||0,
+    banheiros:Number(g('i-banheiros'))||0,area:Number(g('i-area'))||0,vagas:Number(g('i-vagas'))||0,
+    andar:Number(g('i-andar'))||0,condominio:Number(g('i-condominio'))||0,
+    destaque:document.getElementById('i-destaque').checked,desc:g('i-desc'),
+    fotos:draftPhotos,cover:draftCover
+  };
+  if(editingId){data=data.map(i=>i.id===editingId?{...i,...obj}:i)}
+  else{obj.id=Date.now();data.push(obj)}
+  save();closeForm();renderAdmin();
+  alert('Residência salva! Já aparece no site público.');
+}
+function delProperty(id){
+  if(confirm('Excluir esta residência?')){data=data.filter(i=>i.id!==id);save();renderAdmin()}
+}
+</script>
+</body>
+</html>

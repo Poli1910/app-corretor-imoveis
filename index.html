@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizonte Imóveis · Alto Padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f4; --surface:#ffffff; --ink:#1c1b19; --muted:#8a857c; --line:#e7e2d8;
+    --gold:#b08d57; --dark:#16150f;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);font-weight:300;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;font-family:var(--sans);
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:15px 30px;background:var(--gold);color:#fff;font-weight:400;transition:.25s}
+  .btn:hover{background:#9a7a48}
+  .btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .btn.outline:hover{background:var(--gold);color:#fff}
+  .btn.light{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff}
+  .btn.light:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .btn.wa{background:#1f8a4c}.btn.wa:hover{background:#186e3d}
+
+  header{position:absolute;top:0;left:0;right:0;z-index:30}
+  header.solid{position:sticky;background:rgba(250,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .brand{display:flex;flex-direction:column;line-height:1.1}
+  .brand .n{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.02em}
+  .brand .s{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .nav-links{display:flex;gap:34px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .nav-links a{cursor:pointer;opacity:.85;transition:.2s}.nav-links a:hover{opacity:1;color:var(--gold)}
+  .on-hero .brand .n,.on-hero .nav-links{color:#fff}
+  .on-hero .brand .s{color:#e8d9be}
+
+  .hero{height:92vh;min-height:600px;position:relative;display:flex;align-items:center;
+    background:linear-gradient(rgba(18,16,12,.42),rgba(18,16,12,.52)),url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
+  .hero-inner{color:#fff;max-width:680px}
+  .hero h1{font-size:64px;line-height:1.05;font-weight:400;margin:18px 0 20px}
+  .hero p{font-size:18px;font-weight:300;opacity:.92;max-width:520px;margin:0 0 34px}
+  .hero .eyebrow{color:#e8d9be}
+
+  .searchbar{position:relative;margin:-52px auto 0;max-width:1000px;background:var(--surface);
+    border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(30,25,15,.28);z-index:10;
+    display:grid;grid-template-columns:repeat(4,1fr) auto;align-items:end;gap:0}
+  .searchbar .fld{padding:20px 22px;border-right:1px solid var(--line)}
+  .searchbar .fld label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .searchbar select,.searchbar input{width:100%;border:none;outline:none;background:transparent;font-family:var(--sans);font-size:15px;color:var(--ink);padding:0}
+  .searchbar .go{background:var(--gold);color:#fff;display:grid;place-items:center;padding:0 34px;cursor:pointer;font-size:22px}
+  .searchbar .go:hover{background:#9a7a48}
+
+  section.listing{padding:96px 0}
+  .sec-head{text-align:center;margin-bottom:56px}
+  .sec-head h2{font-size:46px;font-weight:400;margin:12px 0 0}
+  .rule{width:54px;height:1px;background:var(--gold);margin:20px auto 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:36px}
+  .card{background:var(--surface);cursor:pointer;transition:.35s;border:1px solid transparent}
+  .card:hover{border-color:var(--line);box-shadow:0 34px 60px -34px rgba(30,25,15,.3);transform:translateY(-4px)}
+  .card .thumb{height:260px;background:#eceae3 center/cover no-repeat;position:relative}
+  .badge{position:absolute;top:18px;left:18px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    padding:7px 14px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:400}
+  .badge.destaque{background:var(--gold);color:#fff}
+  .badge.vendido{background:rgba(28,27,25,.86);color:#fff}
+  .badge.reservado{background:#ba7517;color:#fff}
+  .card .body{padding:26px 28px 30px}
+  .card .loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .card .title{font-family:var(--serif);font-size:25px;font-weight:500;margin:8px 0 4px;line-height:1.2}
+  .card .price{font-family:var(--serif);font-size:26px;color:var(--gold);font-weight:600;margin:14px 0 0}
+  .specs{display:flex;gap:22px;color:var(--muted);font-size:13px;letter-spacing:.04em;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+  .specs b{color:var(--ink);font-weight:400}
+
+  /* sobre */
+  .sobre{background:var(--surface);border-top:1px solid var(--line);padding:100px 0}
+  .sobre-grid{display:grid;grid-template-columns:0.85fr 1fr;gap:70px;align-items:center}
+  .sobre-photo{aspect-ratio:4/5;background:#eceae3 center/cover no-repeat;position:relative}
+  .sobre-photo .creci{position:absolute;bottom:-1px;left:-1px;background:var(--gold);color:#fff;padding:16px 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .sobre h2{font-size:44px;font-weight:400;margin:14px 0 22px;line-height:1.1}
+  .sobre p{color:#54514b;margin:0 0 18px;max-width:560px}
+  .sobre .sig{font-family:var(--serif);font-size:30px;color:var(--ink);margin:26px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:40px 0 34px}
+  .stats div{background:var(--surface);padding:24px 18px;text-align:center}
+  .stats b{font-family:var(--serif);font-size:40px;font-weight:500;color:var(--gold);display:block;line-height:1}
+  .stats span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px;display:block}
+  .socials{display:flex;gap:14px;flex-wrap:wrap}
+  .social-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:13px 22px;font-size:13px;transition:.25s}
+  .social-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .social-btn .ig{width:20px;height:20px;border-radius:6px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:inline-block}
+  .social-btn .wg{width:20px;height:20px;border-radius:50%;background:#1f8a4c;display:inline-grid;place-items:center;color:#fff;font-size:12px}
+  @media(max-width:900px){.sobre-grid{grid-template-columns:1fr;gap:36px}.sobre h2{font-size:34px}}
+
+  .band{background:var(--dark);color:#fff;text-align:center;padding:88px 28px}
+  .band h2{font-size:44px;font-weight:400;margin:0 0 14px}
+  .band p{opacity:.8;max-width:520px;margin:0 auto 32px;font-weight:300}
+
+  .detail{padding:120px 0 96px}
+  .back{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:200px;gap:10px;margin:22px 0 44px}
+  .gallery .g{background:#eceae3 center/cover no-repeat}
+  .gallery .g.main{grid-row:span 2;grid-column:1}
+  .detail-cols{display:grid;grid-template-columns:1fr 360px;gap:64px}
+  @media(max-width:900px){.detail-cols{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.hero h1{font-size:44px}.searchbar{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+  .attr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+  .attr div{background:var(--bg);padding:18px 20px}
+  .attr span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .attr b{font-family:var(--serif);font-size:22px;font-weight:500}
+  .side{border:1px solid var(--line);padding:34px;position:sticky;top:110px;background:var(--surface)}
+
+  footer{background:var(--dark);color:#cfc9bd;padding:64px 0 40px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:36px;margin-bottom:24px}
+  footer .n{font-family:var(--serif);font-size:24px;color:#fff}
+  footer a{opacity:.8}footer a:hover{opacity:1;color:var(--gold)}
+  .whats-float{position:fixed;bottom:28px;right:28px;background:#1f8a4c;color:#fff;width:58px;height:58px;
+    border-radius:50%;display:grid;place-items:center;font-size:27px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:40}
+  .ig-float{position:fixed;bottom:96px;right:28px;width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:grid;place-items:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:40}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header id="hdr" class="on-hero">
+  <div class="container nav">
+    <div class="brand" onclick="go('home')" style="cursor:pointer">
+      <span class="n">Horizonte Imóveis</span>
+      <span class="s">Imóveis de alto padrão</span>
+    </div>
+    <nav class="nav-links">
+      <a onclick="go('home')">Imóveis</a>
+      <a onclick="goSobre()">Sobre</a>
+      <a href="painel-corretor.html">Área do corretor</a>
+      <a href="https://wa.me/5500000000000" target="_blank">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="view-home">
+  <div class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Residências exclusivas</span>
+      <h1>Viver com<br>distinção</h1>
+      <p>Uma seleção criteriosa dos endereços mais desejados da cidade, com assessoria pessoal e absoluta discrição.</p>
+      <a class="btn light" onclick="document.querySelector('.listing').scrollIntoView({behavior:'smooth'})">Explorar coleção</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="searchbar">
+      <div class="fld"><label>Bairro</label><input id="f-bairro" placeholder="Todos" oninput="render()"></div>
+      <div class="fld"><label>Tipo</label>
+        <select id="f-tipo" onchange="render()"><option value="">Todos</option><option>Apartamento</option><option>Cobertura</option><option>Casa</option><option>Sobrado</option></select>
+      </div>
+      <div class="fld"><label>Faixa de valor</label>
+        <select id="f-preco" onchange="render()"><option value="">Indiferente</option><option value="1500000">até R$ 1,5 mi</option><option value="3000000">até R$ 3 mi</option><option value="6000000">até R$ 6 mi</option><option value="99000000">acima de R$ 6 mi</option></select>
+      </div>
+      <div class="fld"><label>Suítes</label>
+        <select id="f-quartos" onchange="render()"><option value="">Qualquer</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+      </div>
+      <div class="go" onclick="render()">⌕</div>
+    </div>
+  </div>
+
+  <section class="listing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Portfólio</span>
+        <h2>Residências em destaque</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-photo" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80')">
+        <span class="creci">CRECI 00000</span>
+      </div>
+      <div>
+        <span class="eyebrow">Sobre</span>
+        <h2>Consultoria Horizonte</h2>
+        <p>Uma experiência demonstrativa para apresentar imóveis de alto padrão com clareza, elegância e atendimento personalizado — da primeira visita à entrega das chaves.</p>
+        <p>Formado em Administração pela FGV e com especialização em avaliação imobiliária, atende com exclusividade famílias e investidores que buscam mais do que um imóvel: buscam o endereço certo. Boa parte do seu portfólio é composta por oportunidades negociadas com sigilo, fora das vitrines convencionais.</p>
+        <div class="stats">
+          <div><b>18</b><span>Anos de atuação</span></div>
+          <div><b>460+</b><span>Famílias atendidas</span></div>
+          <div><b>R$ 2,3 bi</b><span>Em VGV negociado</span></div>
+        </div>
+        <p style="font-size:13px;letter-spacing:.05em;color:var(--muted);margin-bottom:18px">Atuação em Bauru-SP: Vila Aviação, Jardim Estoril, Jardim Colina Verde, Villa Lobos e Alphaville Bauru.</p>
+        <div class="socials">
+          <a class="social-btn" href="https://wa.me/5500000000000" target="_blank"><span class="wg"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885Z"/></svg></span> WhatsApp direto</a>
+        </div>
+        <p class="sig">Horizonte Imóveis</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <span class="eyebrow">Atendimento sob medida</span>
+    <h2>Procurando algo específico?</h2>
+    <p>Muitas oportunidades são negociadas com discrição, fora das vitrines. Conte-me o que procura.</p>
+    <a class="btn wa" href="https://wa.me/5500000000000" target="_blank">Falar com a equipe</a>
+  </div>
+</main>
+
+<main id="view-detail" class="hidden">
+  <div class="container detail" id="detail-content"></div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="n">Horizonte Imóveis</div>
+        <p style="max-width:280px;font-size:14px;margin:10px 0 0">Corretor de imóveis de alto padrão. CRECI 00000. Atuação com exclusividade e discrição.</p>
+      </div>
+      <div style="font-size:14px;line-height:2">
+        <div style="color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin-bottom:8px">Contato</div>
+        <a href="https://wa.me/5500000000000">WhatsApp · (00) 00000-0000</a><br>
+        <a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a>
+      </div>
+    </div>
+    <div style="font-size:12px;opacity:.55;letter-spacing:.1em">© 2026 Horizonte Imóveis · Protótipo</div>
+  </div>
+</footer>
+
+<a class="whats-float" href="https://wa.me/5500000000000" target="_blank" title="WhatsApp" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.943c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a11.9 11.9 0 005.71 1.454h.006c6.585 0 11.946-5.359 11.949-11.945a11.9 11.9 0 00-3.499-8.408Z"/></svg>
+</a>
+
+<script>
+const KEY='corretor_imoveis';
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const seed=[
+  {id:1,title:'Cobertura Duplex Panorâmica',tipo:'Cobertura',bairro:'Vila Aviação',preco:5800000,status:'À venda',quartos:4,banheiros:5,area:420,vagas:4,destaque:true,
+   desc:'Cobertura duplex com terraço privativo, piscina com borda infinita e vista desimpedida para o parque. Acabamento em mármore Calacatta, automação completa e adega climatizada. Um endereço para poucos.',
+   fotos:[U('1512917774080-9991f1c4c750'),U('1600607687939-ce8a6c25118c'),U('1600566753086-00f18fb6b3ea'),U('1616594039964-ae9021a400a0')]},
+  {id:2,title:'Apartamento Contemporâneo',tipo:'Apartamento',bairro:'Jardim Estoril',preco:3200000,status:'À venda',quartos:3,banheiros:4,area:210,vagas:3,destaque:false,
+   desc:'Living amplo integrado a varanda gourmet, três suítes com closet e cozinha assinada. Condomínio com spa, wine bar e concierge 24h.',
+   fotos:[U('1600585154340-be6161a56a0c'),U('1600210492486-724fe5c67fb0'),U('1600566753086-00f18fb6b3ea')]},
+  {id:3,title:'Residência Assinada',tipo:'Casa',bairro:'Alphaville Bauru',preco:6900000,status:'À venda',quartos:5,banheiros:6,area:640,vagas:6,destaque:true,
+   desc:'Casa de arquitetura autoral em terreno de esquina, com jardim tropical, piscina aquecida e home theater. Projeto luminotécnico e paisagismo premiados.',
+   fotos:[U('1613490493576-7fde63acd811'),U('1600607687939-ce8a6c25118c'),U('1616486338812-3dadae4b4ace')]},
+  {id:4,title:'Apartamento Garden',tipo:'Apartamento',bairro:'Jardim Colina Verde',preco:2450000,status:'Reservado',quartos:3,banheiros:3,area:178,vagas:2,destaque:false,
+   desc:'Unidade garden com quintal privativo e acesso independente. Living em pé-direito duplo e lareira. Ideal para quem busca casa com serviços de apartamento.',
+   fotos:[U('1600047509807-ba8f99d2cdde'),U('1600121848594-d8644e57abab'),U('1616594039964-ae9021a400a0')]},
+  {id:5,title:'Cobertura Vista Cidade',tipo:'Cobertura',bairro:'Residencial Villa Lobos',preco:4100000,status:'À venda',quartos:4,banheiros:4,area:298,vagas:3,destaque:false,
+   desc:'Cobertura em prédio histórico revitalizado, pé-direito alto, esquadrias originais e terraço com ofurô. O charme clássico com conforto contemporâneo.',
+   fotos:[U('1502672260266-1c1ef2d93688'),U('1560448204-e02f11c3d0e2'),U('1560185007-cde436f6a4d0')]},
+  {id:6,title:'Sobrado de Alto Padrão',tipo:'Sobrado',bairro:'Spazio Verde',preco:3850000,status:'À venda',quartos:4,banheiros:5,area:380,vagas:4,destaque:false,
+   desc:'Sobrado em condomínio fechado com segurança 24h, quatro suítes, espaço gourmet e piscina. Muita área verde e privacidade.',
+   fotos:[U('1568605114967-8130f3a36994'),U('1600585154340-be6161a56a0c'),U('1600210492486-724fe5c67fb0')]},
+];
+let data=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.length?d:seed}catch{return seed}}
+const money=n=>'R$ '+Number(n||0).toLocaleString('pt-BR');
+
+const hdr=document.getElementById('hdr');
+function updHeader(){
+  const detail=!document.getElementById('view-detail').classList.contains('hidden');
+  if(window.scrollY>60||detail){hdr.classList.add('solid');hdr.classList.remove('on-hero');}
+  else{hdr.classList.remove('solid');hdr.classList.add('on-hero');}
+}
+window.addEventListener('scroll',updHeader);
+
+function go(v){
+  ['home','detail'].forEach(x=>document.getElementById('view-'+x).classList.add('hidden'));
+  document.getElementById('view-'+v).classList.remove('hidden');
+  window.scrollTo(0,0);updHeader();
+  if(v==='home')render();
+}
+function goSobre(){
+  const onHome=!document.getElementById('view-home').classList.contains('hidden');
+  if(!onHome){go('home');setTimeout(()=>document.getElementById('sobre').scrollIntoView({behavior:'smooth'}),60);}
+  else document.getElementById('sobre').scrollIntoView({behavior:'smooth'});
+}
+
+function render(){
+  const b=(document.getElementById('f-bairro').value||'').toLowerCase();
+  const t=document.getElementById('f-tipo').value;
+  const p=Number(document.getElementById('f-preco').value||0);
+  const q=Number(document.getElementById('f-quartos').value||0);
+  let list=data.filter(i=>(!b||i.bairro.toLowerCase().includes(b))&&(!t||i.tipo===t)&&(!p||i.preco<=p)&&(!q||i.quartos>=q));
+  list.sort((a,b)=>(b.destaque-a.destaque));
+  document.getElementById('grid').innerHTML=list.map(i=>`
+    <div class="card" onclick="openDetail(${i.id})">
+      <div class="thumb" style="${cover(i)?`background-image:url('${cover(i)}')`:''}">
+        <span class="badge ${badgeClass(i)}">${i.destaque?'Destaque':i.status}</span>
+      </div>
+      <div class="body">
+        <p class="loc">${i.bairro}</p>
+        <p class="title">${i.title}</p>
+        <p class="price">${money(i.preco)}</p>
+        <div class="specs"><span><b>${i.quartos}</b> suítes</span><span><b>${i.banheiros}</b> banhos</span><span><b>${i.area}</b> m²</span><span><b>${i.vagas}</b> vagas</span></div>
+      </div>
+    </div>`).join('')||'<p style="text-align:center;color:var(--muted);grid-column:1/-1">Nenhuma residência encontrada com esses critérios.</p>';
+}
+function cover(i){return (i.fotos&&i.fotos.length)?i.fotos[i.cover||0]:''}
+function badgeClass(i){if(i.destaque)return'destaque';if(i.status==='Vendido')return'vendido';if(i.status==='Reservado')return'reservado';return''}
+
+function openDetail(id){
+  const i=data.find(x=>x.id===id);
+  const wa=`https://wa.me/5500000000000?text=`+encodeURIComponent(`Olá! Tenho interesse na residência: ${i.title} — ${i.bairro} (${money(i.preco)})`);
+  const f=i.fotos&&i.fotos.length?i.fotos:['','','',''];
+  document.getElementById('detail-content').innerHTML=`
+    <span class="back" onclick="go('home')">← Voltar ao portfólio</span>
+    <div class="gallery">
+      <div class="g main" style="${f[0]?`background-image:url('${f[0]}')`:''}"></div>
+      <div class="g" style="${f[1]?`background-image:url('${f[1]}')`:''}"></div>
+      <div class="g" style="${f[2]?`background-image:url('${f[2]}')`:''}"></div>
+      <div class="g" style="${f[3]?`background-image:url('${f[3]}')`:(f[2]?`background-image:url('${f[2]}')`:'')}"></div>
+      <div class="g" style="${f[1]?`background-image:url('${f[1]}')`:''}"></div>
+    </div>
+    <div class="detail-cols">
+      <div>
+        <span class="eyebrow">${i.tipo} · ${i.bairro}</span>
+        <h1 style="font-size:42px;font-weight:400;margin:14px 0 0">${i.title}</h1>
+        <div class="attr">
+          <div><span>Suítes</span><b>${i.quartos}</b></div>
+          <div><span>Banheiros</span><b>${i.banheiros}</b></div>
+          <div><span>Área privativa</span><b>${i.area} m²</b></div>
+          <div><span>Vagas</span><b>${i.vagas}</b></div>
+        </div>
+        <h3 style="font-size:28px;margin:0 0 10px">Sobre a residência</h3>
+        <p style="color:#54514b;max-width:620px">${i.desc||'—'}</p>
+      </div>
+      <div>
+        <div class="side">
+          <span class="eyebrow">Valor</span>
+          <p class="price" style="font-family:var(--serif);font-size:38px;color:var(--gold);margin:6px 0 26px">${money(i.preco)}</p>
+          <a class="btn wa" style="width:100%;justify-content:center;margin-bottom:12px" href="${wa}" target="_blank">Tenho interesse</a>
+          <a class="btn outline" style="width:100%;justify-content:center" onclick="alert('Agendar visita — a montar')">Agendar visita privativa</a>
+          <p style="font-size:13px;color:var(--muted);margin:22px 0 0;text-align:center;letter-spacing:.05em">Horizonte Imóveis · CRECI 00000</p>
+        </div>
+      </div>
+    </div>`;
+  go('detail');
+}
+
+render();updHeader();
+</script>
+</body>
+</html>
